@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMP Doações - Login</title>
+    <link rel="stylesheet" href="style_login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <img src="FMP.png" alt="Logo FMP" class="logo-fmp-login">
+
+        <div class="form-wrapper" id="login-form">
+            <form onsubmit="simularLogin(event)">
+                <h2>Login do Sistema</h2>
+                
+                <div class="input-group">
+                    <label for="login-email">Email Institucional ou CPF</label>
+                    <input type="text" id="login-email" placeholder="aluno@aluno.fmpsc.edu.br" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" required>
+                </div>
+                
+                <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                
+                <button type="submit" class="btn-login">Entrar</button>
+                
+                <p class="toggle-link">
+                    Não tem conta? <span id="show-register">Cadastre-se aqui</span>
+                </p>
+            </form>
+        </div>
+
+        <div class="form-wrapper" id="register-form" style="display: none;">
+            <form onsubmit="simularCadastro(event)">
+                <h2>Cadastro de Aluno</h2>
+                
+                <div class="input-group">
+                    <label for="reg-nome">Nome Completo</label>
+                    <input type="text" id="reg-nome" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-matricula">Nº de Matrícula</label>
+                    <input type="text" id="reg-matricula" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email Institucional</label>
+                    <input type="email" id="reg-email" placeholder="@aluno.fmpsc.edu.br" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-senha">Criar Senha</label>
+                    <input type="password" id="reg-senha" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Cadastrar</button>
+                
+                <p class="toggle-link">
+                    Já tem conta? <span id="show-login">Faça o login</span>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simulação de verificação de login (RF01)
+        (function checkLogin() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole === 'aluno') {
+                window.location.href = 'index.html'; // Redireciona para o dashboard do aluno
+            } else if (userRole === 'coper') {
+                window.location.href = 'coper.html'; // Redireciona para o dashboard da COPER
+            }
+            // Se não houver 'userRole', continua na página de login
+        })();
+
+        // Simulação de login
+        function simularLogin(event) {
+            event.preventDefault(); // Impede o envio real do form
+            const email = document.getElementById('login-email').value;
+
+            // (RF14) Lógica de Redirecionamento Baseado no Perfil
+            if (email.includes('coper')) {
+                alert('Login COPER bem-sucedido! Redirecionando...');
+                localStorage.setItem('userRole', 'coper'); // Salva o "cargo"
+                window.location.href = 'coper.html'; // Página da COPER
+            
+            } else if (email.includes('aluno')) {
+                alert('Login Aluno bem-sucedido! Redirecionando...');
+                localStorage.setItem('userRole', 'aluno'); // Salva o "cargo"
+                window.location.href = 'index.html'; // Página do Aluno (Dashboard)
+            
+            } else {
+                alert('Email ou senha inválidos. Tente "aluno@..." ou "coper@..."');
+            }
+        }
+        
+        // Simulação de cadastro
+        function simularCadastro(event) {
+            event.preventDefault();
+            const email = document.getElementById('reg-email').value;
+
+            // (RF01) Validação de Domínio
+            if (!email.endsWith('@aluno.fmpsc.edu.br')) {
+                alert('Erro: O e-mail DEVE ser do domínio "@aluno.fmpsc.edu.br".');
+                return;
+            }
+            
+            alert('Cadastro realizado com sucesso! Você será redirecionado para o login.');
+            // Volta ao login após cadastrar
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+
+        // Toggle entre os formulários
+        document.getElementById('show-register').addEventListener('click', function() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        });
+
+        document.getElementById('show-login').addEventListener('click', function() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

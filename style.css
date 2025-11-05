@@ -1,0 +1,315 @@
+/* Fundo cinza CLARO (apenas o fundo da janela/navegador) */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; 
+    /* Faz o app ocupar toda a altura da tela */
+    min-height: 100vh;
+}
+
+/* O container da aplicação ocupa 100% da largura e altura mínimas */
+.app-container {
+    width: 100%; 
+    height: 100vh; /* Ocupa a altura total da viewport */
+    background-color: #ffffff; /* Fundo principal da aplicação é branco */
+    display: flex;
+    flex-direction: column; /* Organiza cabeçalho e conteúdo em coluna */
+}
+
+/* Estilo do CABEÇALHO AZUL ESCURO */
+.app-header {
+    background-color: #0d47a1; /* Azul escuro, como na imagem */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    height: 60px; 
+    flex-shrink: 0; /* Impede o cabeçalho de encolher */
+}
+
+/* Seção Esquerda do Cabeçalho (Menu + Logo) */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+/* Estilo do Logo FMP */
+.fmp-logo {
+    height: 60px; 
+    width: auto; 
+}
+
+/* Estilo dos Ícones */
+.menu-icon,
+.notification-icon,
+.profile-icon {
+    color: white; 
+    font-size: 1.8em; 
+    cursor: pointer;
+}
+
+/* Seção Direita do Cabeçalho (Notificação + Perfil) */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+/* Área de Conteúdo Principal (Ocupa o espaço restante) */
+.content-area {
+    background-color: #ffffff; /* Fundo Branco, conforme a imagem */
+    flex-grow: 1; /* Faz esta área ocupar todo o espaço restante abaixo do cabeçalho */
+    padding: 30px; /* Espaçamento interno para o conteúdo */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 10px 15px; 
+        height: 50px; 
+    }
+    
+    .fmp-logo {
+        height: 35px; 
+    }
+
+    .menu-icon,
+    .notification-icon,
+    .profile-icon {
+        font-size: 1.5em; 
+    }
+
+    .header-left, .header-right {
+        gap: 15px; 
+    }
+}
+
+/*
+=====================================================
+NOVOS ESTILOS PARA PAINÉIS LATERAIS (TEMA CLARO)
+=====================================================
+*/
+
+/* 1. Overlay (Fundo escuro) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4); /* Preto semi-transparente */
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 2. Estilo Base Comum para TODOS os Sidebars */
+.sidebar {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 320px; /* Largura padrão para os painéis */
+    background-color: #ffffff; /* TEMA CLARO */
+    color: #333; /* Texto escuro */
+    z-index: 100;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Posicionamento Específico */
+.sidebar.sidebar-left {
+    transform: translateX(-100%); /* Começa fora da tela à esquerda */
+    left: 0;
+}
+.sidebar.sidebar-left.active {
+    transform: translateX(0);
+}
+
+.sidebar.sidebar-right {
+    transform: translateX(100%); /* Começa fora da tela à direita */
+    right: 0;
+}
+.sidebar.sidebar-right.active {
+    transform: translateX(0);
+}
+
+/* 4. Estilo do Header do Sidebar */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #f8f9fa; /* Cinza bem claro para o header */
+    border-bottom: 1px solid #e0e0e0; /* Divisor claro */
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--color-primary); /* Azul do header principal */
+}
+
+.sidebar-header .close-btn {
+    cursor: pointer;
+    color: #888;
+    font-size: 1.1em;
+}
+.sidebar-header .close-btn:hover {
+    color: var(--color-danger);
+}
+
+/* 5. Estilo do Corpo do Sidebar */
+.sidebar-body {
+    flex-grow: 1; /* Ocupa o espaço restante */
+    overflow-y: auto; /* Permite rolagem se o conteúdo for grande */
+    padding: 15px 0; /* Padding vertical */
+}
+
+/* Estilo específico para lista de Menu */
+.sidebar-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar-body li a {
+    display: block;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+.sidebar-body li a:hover {
+    background-color: #f8f9fa;
+}
+.sidebar-body li a .fas {
+    margin-right: 10px;
+    color: var(--color-primary);
+}
+
+/* Estilo do Corpo do Perfil (separando o botão Sair) */
+.profile-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+}
+.profile-info {
+    padding: 20px;
+    flex-grow: 1;
+}
+.profile-info p {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+}
+
+.profile-footer {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+.logout-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: white;
+    color: #db2e2e;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.logout-button:hover {
+    background-color: #c62828;
+    color:white;
+}
+
+ /* Cores (importadas do style.css) */
+:root {
+    --color-primary: #0d47a1;
+    --color-warning: #FFC107;
+    --color-success: #4CAF50;
+}
+
+/* Área de Ações Rápidas (RF14) */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.action-button-coper {
+    display: block;
+    padding: 20px;
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.action-button-coper:hover {
+    background-color: #0c3b88;
+}
+.action-button-coper .fas {
+    display: block;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+        
+/* Tabela de Validação (RF06) */
+.validation-table-wrapper {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.validation-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.validation-table th,
+.validation-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.validation-table th {
+    background-color: #f8f9fa; /* Header da tabela */
+    color: #333;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.status-chip-pending {
+    background-color: var(--color-warning);
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.btn-validate {
+    padding: 8px 12px;
+    background-color: var(--color-success);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}

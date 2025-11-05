@@ -1,0 +1,110 @@
+/* Cores e Fundo */
+:root {
+    --color-primary: #0d47a1; /* Azul FMP */
+    --color-background: #0d47a1; /* Cinza claro do body */
+    --color-text: #333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container Principal */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo */
+.logo-fmp-login {
+    height: 60px; /* Ajuste a altura conforme o logo */
+    width: auto;
+    margin-bottom: 30px;
+}
+
+/* Caixa do Formulário */
+.form-wrapper {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 400px;
+}
+
+.form-wrapper h2 {
+    text-align: center;
+    color: var(--color-primary);
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Campos de Input */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que o padding não estoure a largura */
+}
+
+/* Link "Esqueceu a senha" (RF02) */
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Botão de Login */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #0c3b88; /* Azul mais escuro no hover */
+}
+
+/* Links de Toggle (Login/Cadastro) */
+.toggle-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.toggle-link span {
+    color: var(--color-primary);
+    font-weight: bold;
+    cursor: pointer;
+}
